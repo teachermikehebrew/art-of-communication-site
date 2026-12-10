@@ -431,6 +431,13 @@ src="https://www.facebook.com/tr?id=329528000170477&ev=PageView&noscript=1" />
 (function () {
 	var f = document.getElementById('webinar-signup'); if (!f) return;
 	var msg = f.querySelector('.aoc-msg'), btn = f.querySelector('button');
+	// Visitors from a Meta (Facebook/Instagram) ad also get the "Source - Meta ad" Kit tag.
+	var fromAd = false;
+	try {
+		var q = new URLSearchParams(location.search), src = (q.get('utm_source') || '').toLowerCase();
+		if (q.get('fbclid') || /^(meta|facebook|fb|instagram|ig)$/.test(src)) sessionStorage.setItem('aocMetaAd', '1');
+		fromAd = sessionStorage.getItem('aocMetaAd') === '1';
+	} catch (err) {}
 	f.addEventListener('submit', function (e) {
 		e.preventDefault();
 		var first = f.first_name.value.trim(), last = f.last_name.value.trim(), email = f.email_address.value.trim(), note = f.webinar_note.value.trim();
@@ -441,8 +448,9 @@ src="https://www.facebook.com/tr?id=329528000170477&ev=PageView&noscript=1" />
 		body.append('fields[last_name]', last);
 		if (note) body.append('fields[webinar_note]', note);
 		body.append('tags[]', '23019360');
+		if (fromAd) body.append('tags[]', '25622163');
 		fetch('https://app.kit.com/forms/10146627/subscriptions', { method: 'POST', headers: { 'Accept': 'application/json' }, body: body })
-			.then(function (r) { if (!r.ok) throw 0; f.innerHTML = '<p class="aoc-done">You\'re in! Check your inbox for the Zoom link and details.</p>'; })
+			.then(function (r) { if (!r.ok) throw 0; f.innerHTML = '<p class="aoc-done">You\'re in! Check your inbox for the Zoom link and details.</p>'; try { if (window.fbq) fbq('track', 'Lead', { content_name: 'Rabbis intro session' }); } catch (err) {} })
 			.catch(function () { btn.disabled = false; msg.textContent = 'Something went wrong. Please try again, or email mike@artofcommunication.life.'; });
 	});
 })();
