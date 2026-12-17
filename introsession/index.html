@@ -256,6 +256,8 @@ transition: all 0.5s ease !important;
 .aoc-sub{font-family:'Ubuntu',Helvetica,Arial,sans-serif;font-size:22px;line-height:1.4;color:#e0702a;margin:-6px 0 18px;padding:0}
 .aoc-form{background:#fff;border:1px solid #f1dcc8;border-radius:6px;padding:20px 22px;margin:0}
 .aoc-form label{display:block;font-size:14px;font-weight:600;color:#333;margin:0 0 4px}
+.aoc-form textarea{width:100%;box-sizing:border-box;padding:10px 12px;border:1px solid #ccc;border-radius:3px;font-size:16px;font-family:inherit;margin:0 0 14px;resize:vertical}
+.aoc-opt{font-weight:400;color:#888}
 .aoc-form input[type=text],.aoc-form input[type=email]{width:100%;box-sizing:border-box;padding:10px 12px;border:1px solid #ccc;border-radius:3px;font-size:16px;margin:0 0 14px}
 .aoc-form .aoc-check{display:flex;gap:8px;align-items:center;font-weight:500;margin:2px 0 4px}
 .aoc-form .aoc-check input{width:18px;height:18px;margin:0}
@@ -402,6 +404,8 @@ src="https://www.facebook.com/tr?id=329528000170477&ev=PageView&noscript=1" />
 								<input id="aoc-first" name="first_name" type="text" autocomplete="given-name" required />
 								<label for="aoc-email">Email</label>
 								<input id="aoc-email" name="email_address" type="email" autocomplete="email" required />
+								<label for="aoc-challenge">A relational or communication challenge you'd love to navigate better <span class="aoc-opt">(optional)</span></label>
+								<textarea id="aoc-challenge" name="intro_challenge" rows="3" maxlength="1000" placeholder="e.g. staying calm when my teenager shuts me out"></textarea>
 								<label class="aoc-check"><input id="aoc-intent" type="checkbox" required /> I intend to be there live</label>
 								<p class="aoc-small">We ask only those who intend to be present to register, so we know how many to expect.</p>
 								<button class="aoc-btn" type="submit">Save my free spot</button>
@@ -454,6 +458,8 @@ src="https://www.facebook.com/tr?id=329528000170477&ev=PageView&noscript=1" />
 						btn.disabled = true; msg.textContent = 'Saving your spot...';
 						var body = new URLSearchParams({ email_address: email, first_name: first });
 						body.append('tags[]', '22733726');
+						var challenge = (f.intro_challenge && f.intro_challenge.value || '').trim();
+						if (challenge) body.append('fields[intro_challenge]', challenge);
 						if (fromAd) body.append('tags[]', '25622163');
 						fetch('https://app.kit.com/forms/10098091/subscriptions', { method: 'POST', headers: { 'Accept': 'application/json' }, body: body })
 							.then(function (r) { if (!r.ok) throw 0; f.innerHTML = '<p class="aoc-done">You\'re in! Check your inbox for the Zoom link and details.</p>'; try { if (window.fbq) fbq('track', 'Lead', { content_name: 'Free intro session' }); } catch (err) {} })
