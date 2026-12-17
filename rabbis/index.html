@@ -417,6 +417,8 @@ src="https://www.facebook.com/tr?id=329528000170477&ev=PageView&noscript=1" />
 <input id="aoc-last" name="last_name" type="text" autocomplete="family-name" required />
 <label for="aoc-email">Email</label>
 <input id="aoc-email" name="email_address" type="email" autocomplete="email" required />
+<label for="aoc-challenge">A relational or communication challenge you'd love to navigate better <span style="font-weight:400;color:#777">(optional)</span></label>
+<textarea id="aoc-challenge" name="intro_challenge" rows="3" maxlength="1000"></textarea>
 <label for="aoc-note">Anything you'd like Danny to know? <span style="font-weight:400;color:#777">(optional)</span></label>
 <textarea id="aoc-note" name="webinar_note" rows="3"></textarea>
 <label class="aoc-check"><input id="aoc-intent" type="checkbox" required /> I intend to be there live</label>
@@ -447,6 +449,8 @@ src="https://www.facebook.com/tr?id=329528000170477&ev=PageView&noscript=1" />
 		var body = new URLSearchParams({ email_address: email, first_name: first });
 		body.append('fields[last_name]', last);
 		if (note) body.append('fields[webinar_note]', note);
+		var challenge = (f.intro_challenge && f.intro_challenge.value || '').trim();
+		if (challenge) body.append('fields[intro_challenge]', challenge);
 		body.append('tags[]', '23019360');
 		if (fromAd) body.append('tags[]', '25622163');
 		fetch('https://app.kit.com/forms/10146627/subscriptions', { method: 'POST', headers: { 'Accept': 'application/json' }, body: body })
