@@ -1,0 +1,21 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Art of Communication//Intro//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:aoc-intro-open-20261230@artofcommunication.life
+DTSTAMP:20261217T090000Z
+DTSTART:20261230T161500Z
+DTEND:20261230T171500Z
+SUMMARY:Free intro session with Danny (Art of Communication)
+DESCRIPTION:Free 60-minute intro session with Danny Cohen.\n\nJoin on Zoom: https://us02web.zoom.us/j/86125354479?pwd=CyDsaXZCnylcsQAfVLu4ZKSw1hb3l5.1\n\nhttps://artofcommunication.life/introsession/
+LOCATION:https://us02web.zoom.us/j/86125354479?pwd=CyDsaXZCnylcsQAfVLu4ZKSw1hb3l5.1
+URL:https://artofcommunication.life/introsession/
+BEGIN:VALARM
+TRIGGER:-PT30M
+ACTION:DISPLAY
+DESCRIPTION:Intro session with Danny starts in 30 minutes
+END:VALARM
+END:VEVENT
+END:VCALENDAR
